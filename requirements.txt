@@ -1,0 +1,4 @@
+pysrt
+argostranslate
+static-ffmpeg
+whisper-timestamped

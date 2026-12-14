@@ -1,0 +1,28 @@
+version: '3'
+
+vars:
+  INPUT_DIR: files
+  OUTPUT_DIR: output
+  MODEL: base
+
+tasks:
+  instalar:
+    desc: Instalar las dependencias de Python
+    cmds:
+      - python -m pip install -r requirements.txt
+
+  con-subtitulos:
+    desc: Traducir los subtítulos incrustados en inglés de los videos en files/
+    cmds:
+      - python translate_subtitles.py with-subs --input-dir "{{.INPUT_DIR}}" --output-dir "{{.OUTPUT_DIR}}"
+
+  sin-subtitulos:
+    desc: Transcribir el audio en inglés y traducir los diálogos con marcas de tiempo
+    cmds:
+      - python translate_subtitles.py from-audio --input-dir "{{.INPUT_DIR}}" --output-dir "{{.OUTPUT_DIR}}" --model "{{.MODEL}}"
+
+  default:
+    desc: Ejecutar ambos flujos de subtítulos
+    cmds:
+      - task: con-subtitulos
+      - task: sin-subtitulos
